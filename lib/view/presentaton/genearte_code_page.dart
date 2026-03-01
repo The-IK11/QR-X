@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -11,6 +12,9 @@ class GenearteCodePage extends StatefulWidget {
 }
 
 class _GenearteCodePageState extends State<GenearteCodePage> {
+  // qrImage will be created when user types text
+  QrImage? qrImage;
+
   String qrData = "";
 
   @override
@@ -18,6 +22,8 @@ class _GenearteCodePageState extends State<GenearteCodePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Generate QR Code'),
+        titleTextStyle: GoogleFonts.lato(
+            fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
         centerTitle: true,
         backgroundColor: Colors.teal,
       ),
@@ -56,6 +62,17 @@ class _GenearteCodePageState extends State<GenearteCodePage> {
                     onChanged: (value) {
                       setState(() {
                         qrData = value;
+                        if (qrData.isNotEmpty) {
+                          // build a QrCode with a specific version/error level when needed
+                          final qrCode = QrCode(
+                            8,
+                            QrErrorCorrectLevel.H,
+                          )..addData(qrData);
+
+                          qrImage = QrImage(qrCode);
+                        } else {
+                          qrImage = null;
+                        }
                       });
                     },
                     decoration: InputDecoration(
@@ -73,7 +90,7 @@ class _GenearteCodePageState extends State<GenearteCodePage> {
                 ),
               ),
               const SizedBox(height: 30),
-              if (qrData.isNotEmpty)
+              if (qrData.isNotEmpty && qrImage != null)
                 Column(
                   children: [
                     Card(
@@ -83,13 +100,17 @@ class _GenearteCodePageState extends State<GenearteCodePage> {
                       elevation: 8,
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
-                        child: PrettyQr(
-                          data: qrData,
-                          size: 200,
-                          roundEdges: true,
-                          errorCorrectLevel: QrErrorCorrectLevel.M,
-                          typeNumber: null,
-                          elementColor: Colors.teal,
+                          //                       child: PrettyQr(
+                          // data: qrData,
+                          // size: 200,
+                          // roundEdges: true,
+                          // errorCorrectLevel: QrErrorCorrectLevel.M,
+                          // typeNumber: null,
+                          // elementColor: Colors.teal,
+
+                        child: PrettyQrView(
+                          qrImage: qrImage!,
+                          decoration: const PrettyQrDecoration(),
                         ),
                       ),
                     ),
@@ -103,7 +124,8 @@ class _GenearteCodePageState extends State<GenearteCodePage> {
                             Get.snackbar("Copied", "QR data copied!");
                           },
                           icon: const Icon(Icons.copy),
-                          label: const Text("Copy"),
+                          label: Text("Copy",selectionColor: Colors.white,
+                          style: GoogleFonts.lato(fontSize: 16,color: Colors.white, fontWeight: FontWeight.bold)),
                           style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.teal),
                         ),
@@ -112,8 +134,11 @@ class _GenearteCodePageState extends State<GenearteCodePage> {
                           onPressed: () {
                             // share functionality later (Share package)
                           },
-                          icon: const Icon(Icons.share),
-                          label: const Text("Share"),
+                          icon: const Icon(Icons.share,color: Colors.white,),
+                          label:  Text("Share",
+                          
+                                                    style: GoogleFonts.lato(fontSize: 16,color: Colors.white, fontWeight: FontWeight.bold),
+),
                           style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.teal.shade700),
                         ),

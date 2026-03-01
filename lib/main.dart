@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
-import 'package:qr_code_genarator_app/view/presentaton/scan_code_page.dart';
+import 'package:qr_x/view/presentaton/option_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,12 +14,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      theme: ThemeData(
-      ),
-      home: ScanCodePage(
-
-      ),
+      title: 'QR X',
+    theme: ThemeData(
+    ),
+    home: OptionScreen(),
     );
   }
 }

@@ -1,4 +1,4 @@
-# qr_code_genarator_app
+# qr_x
 
 A new Flutter project.
 

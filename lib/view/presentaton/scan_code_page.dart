@@ -2,7 +2,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:qr_code_genarator_app/view/presentaton/genearte_code_page.dart';
+import 'package:qr_x/view/presentaton/genearte_code_page.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/services.dart'; // clipboard
 
@@ -75,7 +75,7 @@ class _ScanCodePageState extends State<ScanCodePage> {
               final Uint8List? image = capture.image;
 
               for (final barcode in barcodes) {
-                debugPrint('✅ Barcode found: ${barcode.rawValue}');
+                debugPrint('Barcode found: ${barcode.rawValue}');
                 _showResultScreen(barcode.rawValue, image);
               }
             },
